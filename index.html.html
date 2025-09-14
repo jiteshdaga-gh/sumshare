@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sumshare - Simple Expense Sharing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f9c74f;
+            --danger: #f94144;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 0 15px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .btn i {
+            margin-right: 5px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .main-content {
+            padding: 20px 0;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .card-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .group-list {
+            list-style: none;
+        }
+        
+        .group-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .group-item:last-child {
+            border-bottom: none;
+        }
+        
+        .group-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+        
+        .group-info {
+            flex: 1;
+        }
+        
+        .group-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .group-meta {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        
+        .balance-amount {
+            font-weight: 700;
+        }
+        
+        .positive {
+            color: var(--success);
+        }
+        
+        .negative {
+            color: var(--danger);
+        }
+        
+        .neutral {
+            color: var(--gray);
+        }
+        
+        .expense-list {
+            list-style: none;
+        }
+        
+        .expense-item {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .expense-item:last-child {
+            border-bottom: none;
+        }
+        
+        .expense-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .expense-title {
+            font-weight: 600;
+        }
+        
+        .expense-amount {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .expense-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .settlement-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .settle-btn {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .settle-btn:hover {
+            background-color: #e6e9ef;
+            transform: translateY(-2px);
+        }
+        
+        .settle-icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .settle-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: white;
+        }
+        
+        .tabs {
+            display: flex;
+            background: white;
+            border-radius: 50px;
+            padding: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .language-selector {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+        
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            overflow: hidden;
+        }
+        
+        .modal-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .qr-code {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .qr-code img {
+            max-width: 200px;
+            margin-bottom: 15px;
+        }
+        
+        .offline-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--warning);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: none;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .offline-indicator i {
+            margin-right: 5px;
+        }
+        
+        footer {
+            background-color: white;
+            padding: 20px 0;
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                max-width: 720px;
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .container {
+                max-width: 960px;
+            }
+        }
+        
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1140px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-receipt"></i>
+                    <span>Sumshare</span>
+                </div>
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" id="createGroupBtn">
+                        <i class="fas fa-plus"></i> New Group
+                    </button>
+                    <button class="btn btn-secondary" id="joinGroupBtn">
+                        <i class="fas fa-link"></i> Join Group
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="language-selector">
+            <button class="lang-btn">English <i class="fas fa-chevron-down"></i></button>
+        </div>
+    </header>
+
+    <div class="container main-content">
+        <div class="tabs">
+            <div class="tab active" data-tab="groups">Groups</div>
+            <div class="tab" data-tab="balances">Balances</div>
+            <div class="tab" data-tab="activity">Activity</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                Your Groups
+                <button class="btn btn-primary btn-sm" id="addExpenseBtn">
+                    <i class="fas fa-plus"></i> Add Expense
+                </button>
+            </div>
+            <div class="card-body">
+                <ul class="group-list">
+                    <li class="group-item">
+                        <div class="group-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="group-info">
+                            <div class="group-name">Roommates</div>
+                            <div class="group-meta">You owe ₹350</div>
+                        </div>
+                        <div class="balance-amount negative">-₹350</div>
+                    </li>
+                    <li class="group-item">
+                        <div class="group-icon">
+                            <i class="fas fa-plane"></i>
+                        </div>
+                        <div class="group-info">
+                            <div class="group-name">Goa Trip</div>
+                            <div class="group-meta">You are owed ₹1,200</div>
+                        </div>
+                        <div class="balance-amount positive">+₹1,200</div>
+                    </li>
+                    <li class="group-item">
+                        <div class="group-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="group-info">
+                            <div class="group-name">Office Team</div>
+                            <div class="group-meta">Settled up</div>
+                        </div>
+                        <div class="balance-amount neutral">₹0</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                Recent Expenses
+            </div>
+            <div class="card-body">
+                <ul class="expense-list">
+                    <li class="expense-item">
+                        <div class="expense-header">
+                            <div class="expense-title">Dinner at Restaurant</div>
+                            <div class="expense-amount">₹2,400</div>
+                        </div>
+                        <div class="expense-details">
+                            <div>Paid by You</div>
+                            <div>Yesterday</div>
+                        </div>
+                    </li>
+                    <li class="expense-item">
+                        <div class="expense-header">
+                            <div class="expense-title">Uber Ride</div>
+                            <div class="expense-amount">₹650</div>
+                        </div>
+                        <div class="expense-details">
+                            <div>Paid by Rohan</div>
+                            <div>2 days ago</div>
+                        </div>
+                    </li>
+                    <li class="expense-item">
+                        <div class="expense-header">
+                            <div class="expense-title">Groceries</div>
+                            <div class="expense-amount">₹1,200</div>
+                        </div>
+                        <div class="expense-details">
+                            <div>Paid by Priya</div>
+                            <div>3 days ago</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                Balances
+            </div>
+            <div class="card-body">
+                <div class="group-item">
+                    <div class="group-info">
+                        <div class="group-name">You owe Rohan</div>
+                        <div class="group-meta">Roommates group</div>
+                    </div>
+                    <div class="balance-amount negative">-₹350</div>
+                </div>
+                <div class="group-item">
+                    <div class="group-info">
+                        <div class="group-name">Priya owes you</div>
+                        <div class="group-meta">Goa Trip group</div>
+                    </div>
+                    <div class="balance-amount positive">+₹1,200</div>
+                </div>
+
+                <div class="settlement-options">
+                    <div class="settle-btn">
+                        <div class="settle-icon">
+                            <i class="fab fa-google-pay" style="color: #4285F4;"></i>
+                        </div>
+                        <div class="settle-name">Google Pay</div>
+                    </div>
+                    <div class="settle-btn">
+                        <div class="settle-icon">
+                            <i class="fas fa-mobile-alt" style="color: #0C9D58;"></i>
+                        </div>
+                        <div class="settle-name">Paytm</div>
+                    </div>
+                    <div class="settle-btn">
+                        <div class="settle-icon">
+                            <i class="fas fa-university" style="color: #3b08ab;"></i>
+                        </div>
+                        <div class="settle-name">UPI</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Group Modal -->
+    <div class="modal" id="createGroupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Group</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Group Name</label>
+                    <input type="text" class="form-input" placeholder="e.g., Roommates, Goa Trip">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Group Type</label>
+                    <select class="form-select">
+                        <option>Friends</option>
+                        <option>Trip</option>
+                        <option>Roommates</option>
+                        <option>Office</option>
+                        <option>Family</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div
